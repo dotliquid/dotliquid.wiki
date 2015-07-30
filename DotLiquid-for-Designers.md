@@ -35,3 +35,11 @@ Using a .NET date format string within a template: `{{ SomeDateField | date:"MMM
 ## Filter and Output Casing
 
 Liquid by default uses Ruby casing for output fields and filters such as `{{ some_field | escape }}`.  DotLiquid uses this same convention by default, but can also be changed to use C# naming convention, in which case output fields and filters would be referenced like so `{{ SomeField | Escape }}`
+
+## Includes
+
+You can include a partial template with this tag: `{% include "partial_template" %}`
+
+By naming convention this will find the `_partial_template.liquid` file in the directory specified with:
+
+    Template.FileSystem = new LocalFileSystem(root); // root needs to be an absolute path
