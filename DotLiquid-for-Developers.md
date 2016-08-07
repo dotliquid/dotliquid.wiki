@@ -42,8 +42,8 @@ You can use your own filters by passing an array of filter types to the `Render`
 		}
 	}
 
-	Template template = Template.Parse(" {{ '*hi*' | Textilize }} ");
-	template.Render(filters: new[] { typeof(TextFilter) }); // => "<b>hi</b>" 
+	Template template = Template.Parse(" {{ '*hi*' | textilize }} ");
+	template.Render(filters: new[] { typeof(TextFilter) }); // => "<b>*hi*</b>" 
 
 Alternatively, you can register your filters globally:
 
@@ -57,10 +57,10 @@ Alternatively, you can register your filters globally:
 
 	Template.RegisterFilter(typeof(TextFilter));
 
-Once the filter is globally registered, you can simply use it:
+Once the filter is globally registered, you can simply use it. Filter names in liquid markup are lower case.
 
-	Template template = Template.Parse(" {{ '*hi*' | Textilize }} ");
-	template.Render(); // => "<b>hi</b>" 
+	Template template = Template.Parse(" {{ '*hi*' | textilize }} ");
+	template.Render(); // => "<b>*hi*</b>" 
 
 A filter can access the current context if you add a Context object as the first argument to your filter method.  DotLiquid will automatically pass the current context to your filter:
 
