@@ -69,6 +69,19 @@ A filter can access the current context if you add a Context object as the first
 		//...
 	}
 
+Filters also work from F#:
+
+	open DotLiquid
+
+	type TextFilter() =
+		static member Textilize (input : string) =
+			"<b>" + input + "</b>"
+
+	Template.RegisterFilter(TextFilter().GetType());
+	let template = Template.Parse(" {{ '*hi*' | textilize }} ");
+	printfn "%s" (template.Render()) // => "<b>*hi*</b>"
+
+
 ### Create your own tags
 
 To create a new tag, simply inherit from `DotLiquid.Tag` and register your tag with `DotLiquid.Template`.
