@@ -30,7 +30,7 @@ When using the `date` filter, DotLiquid supports both Ruby and .NET date format 
 .NET Format strings can be found here:
 <http://msdn.microsoft.com/en-us/library/8kb3ddd4(v=vs.110).aspx>
 
-Using a .NET date format string within a template: `{{ SomeDateField | date:"MMMM dd, yyyy" }}`
+Using a .NET date format string within a template: `{{ SomeDateField | Date:"MMMM dd, yyyy" }}`
 
 ## Filter and Output Casing
 
