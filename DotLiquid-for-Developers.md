@@ -81,6 +81,7 @@ Filters also work from F#:
 	let template = Template.Parse(" {{ '*hi*' | textilize }} ");
 	printfn "%s" (template.Render()) // => "<b>*hi*</b>"
 
+Please not that currently method overloading is not supported with filters. A workaround is to use different names for your methods.
 
 ### Create your own tags
 
