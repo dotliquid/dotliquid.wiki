@@ -57,7 +57,7 @@ Alternatively, you can register your filters globally:
 
 	Template.RegisterFilter(typeof(TextFilter));
 
-Once the filter is globally registered, you can simply use it. Filter names in liquid markup are lower case.
+Once the filter is globally registered, you can simply use it. By default, filter names in liquid markup are snake_case.
 
 	Template template = Template.Parse(" {{ '*hi*' | textilize }} ");
 	template.Render(); // => "<b>*hi*</b>" 
