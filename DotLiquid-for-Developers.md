@@ -13,7 +13,7 @@ All parameters you want to use in your DotLiquid templates have to be passed as 
 DotLiquid does not know about your C# (or VB.NET) local or instance variables. 
 
 ### Naming Convention
-As this template syntax emulates the Ruby syntax, two conventions are included with this library. By default, filters and operators will use the snake_case naming convention of Ruby. To allow your designers to use PascalCase (e.g. `ReplaceFirst` instead of `replace_first` and `StartsWith` instead of `starts_with`) set `Template.NamingConvention = new CSharpNamingConvention();` before rendering. Communicate your selected naming convention yo designers so they build accordingly. 
+As this template syntax emulates the Ruby syntax, two conventions are included with this library. By default, filters and operators will use the snake_case naming convention of Ruby. To allow your designers to use PascalCase (e.g. `ReplaceFirst` instead of `replace_first` and `StartsWith` instead of `starts_with`) set `Template.NamingConvention = new CSharpNamingConvention();` before rendering. Communicate your selected naming convention to designers so they build accordingly. 
 
 ### Rules for template rendering parameters
 
