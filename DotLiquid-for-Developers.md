@@ -33,7 +33,7 @@ _Note: Nested objects do not inherit their parent's rules in any case. Refer to 
 ## Extending DotLiquid
 
 Extending DotLiquid is very easy. If you do create useful filters or tags, please consider
-creating a "pull request" to this repository (formosatek/dotliquid).
+creating a "pull request" to this repository (dotliquid/dotliquid). Refer to our [Contributing Guidelines](https://github.com/dotliquid/dotliquid/blob/master/contributing.md) for more information.
 
 ### Create your own filters
 
