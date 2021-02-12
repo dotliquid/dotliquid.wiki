@@ -23,8 +23,8 @@ Objects that you pass to `Template.Render` must satisfy one of the following con
 * Class inherits from `Drop` ([more info](DotLiquid-Drops))
 * Class implements `ILiquidizable`
 * Class is decorated with `[LiquidType]` attribute. 
-** Note that you must specify the allowed member names. For example: `[LiquidType("AllowedMember1", "AllowedMember2")]`.
-** All members are allowed if class is decorated with `[LiquidType("*")]`. Partial matches are not supported (e.g. *Name)
+  * Note that you must specify the allowed member names. For example: `[LiquidType("AllowedMember1", "AllowedMember2")]`.
+  * All members are allowed if class is decorated with `[LiquidType("*")]`. Partial matches are not supported (e.g. *Name)
 * Type is registered with `Template.RegisterSafeType(Type type, string[] allowedMembers)`
 * Type is registered with `Template.RegisterSafeType(Type type, Func<object, object> func)`
 
