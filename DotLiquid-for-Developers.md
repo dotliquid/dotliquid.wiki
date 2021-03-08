@@ -12,14 +12,16 @@ You can store it in memory or in a cache for faster rendering later.
 All parameters you want to use in your DotLiquid templates have to be passed as parameters to the `Render` method.
 DotLiquid does not know about your C# (or VB.NET) local or instance variables. 
 
-### Naming Convention
-As this template syntax emulates the Ruby syntax, two conventions are included with this library. By default, filters and operators will use the snake_case naming convention of Ruby. To allow your designers to use PascalCase (e.g. `ReplaceFirst` instead of `replace_first` and `StartsWith` instead of `starts_with`) set `Template.NamingConvention = new CSharpNamingConvention();` before rendering. Communicate your selected naming convention to designers so they build accordingly. 
+### Syntax Compatibility
+_Main Article: [[DotLiquid Syntax Compatibility]]_
+
+Due to practical and historical considerations, there are differences between the .NET implementation and the official Ruby implementation. Since many of these differences can be dictated by development, it is important to properly configure your environment with your preferences and communicate those with designers.
 
 ### Rules for template rendering parameters
 
 Objects that you pass to `Template.Render` must satisfy one of the following conditions:
 
-* Type is an integral type (int, string, decimal, etc.) or anonymous type
+* Type is an integral type (int, string, decimal, etc.), list or array of integral types, or anonymous type
 * Class inherits from `Drop` ([more info](DotLiquid-Drops))
 * Class implements `ILiquidizable`
 * Class is decorated with `[LiquidType]` attribute. 
