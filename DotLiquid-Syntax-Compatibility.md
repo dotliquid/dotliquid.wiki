@@ -1,0 +1,41 @@
+# Introduction
+DotLiquid is a .NET port of the popular [Ruby Liquid templating language](https://shopify.github.io/liquid/). It is a separate project that aims to
+retain the same template syntax as the original, while using .NET coding conventions where possible. Refer to the official [Liquid Documentation](https://shopify.github.io/liquid/) for syntax.
+
+Due to practical and historical considerations, there are differences between the .NET implementation and the official Ruby implementation. Since many of these differences can be dictated by development, it is important that designers communicate with developers to know what of the below applies.
+
+* [Date Format](#date-format) - When using the `date` filter, DotLiquid supports both Ruby and .NET date format strings (but not both at the same time). By default, it will use .NET date format strings. .NET Format strings can be found at <http://msdn.microsoft.com/en-us/library/8kb3ddd4(v=vs.110).aspx>
+* [Naming Convention](#naming-convention) - As this template syntax emulates the Ruby syntax, two conventions are included with this library. By default, filters and operators will use the snake_case naming convention of Ruby. Alternatively, developers can opt for PascalCase more familiar to the C# world.
+* [Strict Liquid Syntax](#strict-liquid-syntax) - DotLiquid 2.1 attempts to align several filters with the Ruby counterparts. For backward compatibility reasons, this is not the default. If the project is still using DotLiquid 2.0 syntax, see Issue #419 for a list of differences in the filters `date`, `replace`, `replace_first`, `remove_first`, `capitalize` and date related filters.
+* [Unsupported Filters](#unsupported-filters) - We are aware of some filters not working at present. This includes, but is not limited to: `json` (Issue #384), `where` (Issues #347 #374), `concat`, `escape_once`, `sort_natural` (Issue #330) and `reverse` (Noted in #318). Please create an issue if you notice any other differences or gaps.
+
+# Developers - Implementation
+## Date Format
+This can be changed by setting a configuration property:
+```c#
+    Liquid.UseRubyDateFormat = true;
+```
+## Naming Convention
+To allow your designers to use PascalCase (e.g. `ReplaceFirst` instead of `replace_first` and `StartsWith` instead of `starts_with`) set `Template.NamingConvention = new CSharpNamingConvention();` before rendering.
+
+## Strict Liquid Syntax (Work In Progress)
+There are several ways to opt-in to the new DotLiquid 2.1 syntax:
+1. Global - `Template.DefaultSyntaxCompatibilityLevel = SyntaxCompatibility.DotLiquid21;`
+2. Instance - Construct a custom RenderParameters class, set SyntaxCompatibilityLevel, and pass to the Template.Render method. Example:
+```c#
+    var renderParameters = new RenderParameters(System.Globalization.CultureInfo.InvariantCulture) {
+        SyntaxCompatibilityLevel = SyntaxCompatibility.DotLiquid21
+    };
+    Template.Parse(@"{{ 'disney land' | capitalize }}").Render(renderParameters).Dump();
+```
+3. Runtime - While this is not included in the library, it is certainly possible to offer the designers the choice or mark template files explicitly as being ready for the latest syntax. For an example, see https://gist.github.com/microalps/ece898fa2f35bcdafa67e883faa0d5b5, register with `Template.RegisterTag<Param>("param")` and set with `{% param syntax = 'DotLiquid21' %}`
+
+## Unsupported Filters
+Extending DotLiquid is very easy. See <https://github.com/dotliquid/dotliquid/wiki/DotLiquid-for-Developers#create-your-own-filters> to implement any needed filters that are not provided out of the box. Example for JSON output (depends on Newtonsoft Json.NET)
+```c#
+    public static string Json(object input)
+    {
+        return Newtonsoft.Json.JsonConvert.SerializeObject(input);
+    }
+```
+If you do create useful filters or tags, please consider creating a "pull request" to this repository (dotliquid/dotliquid). Refer to our [Contributing Guidelines](https://github.com/dotliquid/dotliquid/blob/master/contributing.md) for more information.
