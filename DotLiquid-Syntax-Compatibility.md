@@ -18,7 +18,8 @@ This can be changed by setting a configuration property:
 ## Naming Convention
 To allow your designers to use PascalCase (e.g. `ReplaceFirst` instead of `replace_first` and `StartsWith` instead of `starts_with`) set `Template.NamingConvention = new CSharpNamingConvention();` before rendering.
 
-## Strict Liquid Syntax (Work In Progress)
+## Strict Liquid Syntax
+_Note: This is a work in progress as PR #420 has not been merged and DotLiquid 2.1 has not been released yet._ 
 There are several ways to opt-in to the new DotLiquid 2.1 syntax:
 1. Global - `Template.DefaultSyntaxCompatibilityLevel = SyntaxCompatibility.DotLiquid21;`
 2. Instance - Construct a custom RenderParameters class, set SyntaxCompatibilityLevel, and pass to the Template.Render method. Example:
