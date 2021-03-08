@@ -20,6 +20,7 @@ To allow your designers to use PascalCase (e.g. `ReplaceFirst` instead of `repla
 
 ## Strict Liquid Syntax
 _Note: This is a work in progress as PR #420 has not been merged and DotLiquid 2.1 has not been released yet._ 
+
 There are several ways to opt-in to the new DotLiquid 2.1 syntax:
 1. Global - `Template.DefaultSyntaxCompatibilityLevel = SyntaxCompatibility.DotLiquid21;`
 2. Instance - Construct a custom RenderParameters class, set SyntaxCompatibilityLevel, and pass to the Template.Render method. Example:
@@ -27,7 +28,7 @@ There are several ways to opt-in to the new DotLiquid 2.1 syntax:
     var renderParameters = new RenderParameters(System.Globalization.CultureInfo.InvariantCulture) {
         SyntaxCompatibilityLevel = SyntaxCompatibility.DotLiquid21
     };
-    Template.Parse(@"{{ 'disney land' | capitalize }}").Render(renderParameters).Dump();
+    Template.Parse(@"{{ 'disney land' | capitalize }}").Render(renderParameters);
 ```
 3. Runtime - While this is not included in the library, it is certainly possible to offer the designers the choice or mark template files explicitly as being ready for the latest syntax. For an example, see https://gist.github.com/microalps/ece898fa2f35bcdafa67e883faa0d5b5, register with `Template.RegisterTag<Param>("param")` and set with `{% param syntax = 'DotLiquid21' %}`
 
