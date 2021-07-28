@@ -6,7 +6,8 @@ Due to practical and historical considerations, there are differences between th
 
 * [Date Format](#date-format) - When using the `date` filter, DotLiquid supports both Ruby and .NET date format strings (but not both at the same time). By default, it will use .NET date format strings. .NET Format strings can be found at <http://msdn.microsoft.com/en-us/library/8kb3ddd4(v=vs.110).aspx>
 * [Naming Convention](#naming-convention) - As this template syntax emulates the Ruby syntax, two conventions are included with this library. By default, filters and operators will use the snake_case naming convention of Ruby. Alternatively, developers can opt for PascalCase more familiar to the C# world.
-* [Strict Liquid Syntax](#strict-liquid-syntax) - DotLiquid 2.1 attempts to align several filters with the Ruby counterparts. For backward compatibility reasons, this is not the default. If the project is still using DotLiquid 2.0 syntax, see Issue [#419](https://github.com/dotliquid/dotliquid/issues/419) for a list of differences in the filters `date`, `replace`, `replace_first`, `remove_first`, `capitalize` and math related filters.
+* [Strict Liquid Syntax 2.1](#strict-liquid-syntax-21) - DotLiquid 2.1 attempts to align several filters with the Ruby counterparts. For backward compatibility reasons, this is not the default. If the project is still using DotLiquid 2.0 syntax, see Issue [#419](https://github.com/dotliquid/dotliquid/issues/419) for a list of differences in the filters `date`, `replace`, `replace_first`, `remove_first`, `capitalize` and math related filters.
+* [Strict Liquid Syntax 2.2](#strict-liquid-syntax-22) - DotLiquid 2.2 continues the work aligning DotLiquid with its Ruby counterpart. See Issue [#432](https://github.com/dotliquid/dotliquid/issues/432) for a list of differences in `sort` and `capitalize` filters. There is also stricter parsing changes.
 * [Unsupported Filters](#unsupported-filters) - We are aware of some filters not working at present. This includes, but is not limited to: `json` (Issue [#384](https://github.com/dotliquid/dotliquid/issues/384)), `sort_natural` (Issue [#393](https://github.com/dotliquid/dotliquid/issues/393)), `echo` and `liquid` (Issue [#438](https://github.com/dotliquid/dotliquid/issues/438)) . Please create an issue if you notice any other differences or gaps.
 
 # Developers - Implementation
@@ -18,7 +19,7 @@ This can be changed by setting a configuration property:
 ## Naming Convention
 To allow your designers to use PascalCase (e.g. `ReplaceFirst` instead of `replace_first` and `StartsWith` instead of `starts_with`) set `Template.NamingConvention = new CSharpNamingConvention();` before rendering.
 
-## Strict Liquid Syntax
+## Strict Liquid Syntax 2.1
 There are several ways to opt-in to the new DotLiquid 2.1 syntax:
 1. Global - `Template.DefaultSyntaxCompatibilityLevel = SyntaxCompatibility.DotLiquid21;`
 2. Instance - Construct a custom RenderParameters class, set SyntaxCompatibilityLevel, and pass to the Template.Render method. Example:
@@ -29,6 +30,9 @@ There are several ways to opt-in to the new DotLiquid 2.1 syntax:
     Template.Parse(@"{{ 'disney land' | capitalize }}").Render(renderParameters);
 ```
 3. Runtime - While this is not included in the library, it is certainly possible to offer the designers the choice or mark template files explicitly as being ready for the latest syntax. For an example, see https://gist.github.com/microalps/ece898fa2f35bcdafa67e883faa0d5b5, register with `Template.RegisterTag<Param>("param")` and set with `{% param syntax = 'DotLiquid21' %}`
+
+## Strict Liquid Syntax 2.2
+Render changes is similar to the above, using the flag `SyntaxCompatibility.DotLiquid22`. Parse changes can be enabled globally as above or by calling `Template.Parse(string, SyntaxCompatibility)`
 
 ## Unsupported Filters
 Extending DotLiquid is very easy. See <https://github.com/dotliquid/dotliquid/wiki/DotLiquid-for-Developers#create-your-own-filters> to implement any needed filters that are not provided out of the box. Example for JSON output (depends on Newtonsoft Json.NET)
