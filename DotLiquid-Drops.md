@@ -1,7 +1,7 @@
 DotLiquid is focused on making your templates safe. It does this by making sure templates can only access properties and methods that have been specifically enabled. This is best explained by example.
 
 If you execute the following code, it might not produce the result you expect.
-
+```c#
 	public class User
 	{
 		public string Name { get; set; }
@@ -12,6 +12,7 @@ If you execute the following code, it might not produce the result you expect.
 	{
 		user = new User { Name = "Tim" }
 	}));
+```
 
 You could reasonably expect the output to be ` Tim `. However, it will actually be a blank string. The explanation follows.
 
@@ -22,7 +23,7 @@ DotLiquid, by default, only accepts a limited number of types as parameters to t
 If it supported arbitrary types, then it could result in properties or methods being unintentionally exposed to template authors. To prevent this, DotLiquid uses `Drop` objects. `Drop`s use an opt-in approach to exposing object data.
 
 You can derive your own `Drop` class, and pass that to `Template.Render` instead of the original `User` object:
-
+```c#
 	public class User
 	{
 		public string Name { get; set; }
@@ -53,6 +54,7 @@ You can derive your own `Drop` class, and pass that to `Template.Render` instead
 			Email = "me@mydomain.com"
 		})
 	}));
+```
 
 The result is `Name: Tim; Email: `, so the attempt to call the email property was ignored, since this is not exposed by `UserDrop`.
 
@@ -68,7 +70,7 @@ As of v1.7.0, DotLiquid provides an API to register specific types as "safe", wh
 ## Taking it further
 
 Drops are quite flexible. You can also use them to provide a "catch-all" method:
-
+```c#
 	public class CatchAllDrop : Drop
 	{
 		public override object BeforeMethod(string method)
@@ -79,6 +81,7 @@ Drops are quite flexible. You can also use them to provide a "catch-all" method:
 
 	Template template = Template.Parse(" {{ catchall.unknown }} ");
 	string result = template.Render(Hash.FromAnonymousObject(new { catchall = new CatchAllDrop() }));
+```
 
 The result is ` method: unknown `.
 

@@ -1,5 +1,0 @@
-Welcome to the dotliquid wiki!
-
-See:
-* [[DotLiquid for Designers]]
-* [[DotLiquid for Developers]]
