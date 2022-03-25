@@ -29,10 +29,12 @@ There are several ways to opt-in to the new DotLiquid 2.1 syntax:
     };
     Template.Parse(@"{{ 'disney land' | capitalize }}").Render(renderParameters);
 ```
-3. Runtime - While this is not included in the library, it is certainly possible to offer the designers the choice or mark template files explicitly as being ready for the latest syntax. For an example, see https://gist.github.com/microalps/ece898fa2f35bcdafa67e883faa0d5b5, register with `Template.RegisterTag<Param>("param")` and set with `{% param syntax = 'DotLiquid21' %}`
+3. Runtime - designers can mark template files explicitly to render with the latest syntax. This is set with `{% param syntax = 'DotLiquid21' %}`. See https://github.com/dotliquid/dotliquid/wiki/Runtime-Settings for more information.
 
 ## Strict Liquid Syntax 2.2
-Render changes is similar to the above, using the flag `SyntaxCompatibility.DotLiquid22`. Parse changes can be enabled globally as above or by calling `Template.Parse(string, SyntaxCompatibility)`
+Render changes is similar to the above, using the flag `SyntaxCompatibility.DotLiquid22`. 
+
+DotLiquid 2.2 introduces a new way to parse templates. Since `Parse` is called before `Render`, setting the `RenderParameters` will have no effect. Similarly, runtime parameters will have no effect on parse phase. Instead, `Parse` changes can be enabled globally as above or by calling `Template.Parse(string, SyntaxCompatibility)`
 
 ## Unsupported Filters
 Extending DotLiquid is very easy. See <https://github.com/dotliquid/dotliquid/wiki/DotLiquid-for-Developers#create-your-own-filters> to implement any needed filters that are not provided out of the box. Example for JSON output (depends on Newtonsoft Json.NET)
