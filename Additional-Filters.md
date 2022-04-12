@@ -8,7 +8,7 @@ For example, adding `{%param using='ShopifyFilters'%}` to a template would enabl
 ## For Developers
 Filter categories can be registered globally with the `Template.RegisterFilter` method.
 For example `Template.RegisterFilter(typeof(ExtendedFilters));` would register all filters in the ExtendedFilters category.
-You may also [create your own filters](https://github.com/microalps/dotliquid/wiki/DotLiquid-for-Developers#create-your-own-filters) and either register them or whitelist them for designers to opt-in with the `Template.SafelistFilter` method.
+You may also [create your own filters](https://github.com/dotliquid/dotliquid/wiki/DotLiquid-for-Developers#create-your-own-filters) and either register them or whitelist them for designers to opt-in with the `Template.SafelistFilter` method.
 
 ## Filters
 | Filter | Category | Description |
