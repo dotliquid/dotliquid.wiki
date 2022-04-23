@@ -65,10 +65,18 @@ You can use your own filters by passing an array of filter types to the `Render`
 		{
 			return TextileFormatter.FormatString(input);
 		}
+
+		public static string RegexReplace(string input, string pattern, string replacement)
+		{
+		    return Regex.Replace(input, pattern, replacement);
+		}
 	}
 
 	Template template = Template.Parse(" {{ '*hi*' | textilize }} ");
 	template.Render(filters: new[] { typeof(TextFilter) }); // => "<b>*hi*</b>" 
+
+        template = Template.Parse(" {{ 'red is green' | regex_replace pattern: '(red|green)' replacement: 'blue' }}");
+	template.Render(filters: new[] { typeof(TextFilter) }); // => "blue is blue"
 ```
 
 Alternatively, you can register your filters globally:
@@ -79,6 +87,11 @@ Alternatively, you can register your filters globally:
 		{
 			return TextileFormatter.FormatString(input);
 		}
+
+		public static string RegexReplace(string input, string pattern, string replacement)
+		{
+		    return Regex.Replace(input, pattern, replacement);
+		}
 	}
 
 	Template.RegisterFilter(typeof(TextFilter));
@@ -88,6 +101,9 @@ Once the filter is globally registered, you can simply use it. By default, filte
 ```c#
 	Template template = Template.Parse(" {{ '*hi*' | textilize }} ");
 	template.Render(); // => "<b>*hi*</b>" 
+
+        template = Template.Parse(" {{ 'red is green' | regex_replace pattern: '(red|green)' replacement: 'blue' }} ");
+	template.Render(); // => "blue is blue" 
 ```
 
 A filter can access the current context if you add a Context object as the first argument to your filter method.  DotLiquid will automatically pass the current context to your filter:
