@@ -56,7 +56,7 @@ There are additional filters available in DotLiquid over and above those specifi
 
 Creating filters is very easy. Filters are just methods which take one parameter and return a modified string.
 You can use your own filters by passing an array of filter types to the `Render` call like this:
-`template.Render(filters: new[] { typeof(MyTextFilters), typeof(MyDateFilters) });`
+`template.Render(new RenderParameters(CultureInfo.CurrentCulture) { Filters = new[] { typeof(MyTextFilters), typeof(MyDateFilters) }) });`
 
 ```c#
 	public static class TextFilter
@@ -73,10 +73,17 @@ You can use your own filters by passing an array of filter types to the `Render`
 	}
 
 	Template template = Template.Parse(" {{ '*hi*' | textilize }} ");
-	template.Render(filters: new[] { typeof(TextFilter) }); // => "<b>*hi*</b>" 
+	template.Render(new RenderParameters(CultureInfo.CurrentCulture) 
+                    {
+                        Filters = new System.Type[] { typeof(TextFilter) }
+                    });  // => "<b>*hi*</b>" 
 
         template = Template.Parse(" {{ 'red is green' | regex_replace pattern: '(red|green)' replacement: 'blue' }}");
-	template.Render(filters: new[] { typeof(TextFilter) }); // => "blue is blue"
+	template.Render(new RenderParameters(CultureInfo.CurrentCulture) 
+                    {
+                        Filters = new System.Type[] { typeof(TextFilter) }
+                    }); // => "blue is blue"
+
 ```
 
 Alternatively, you can register your filters globally:
