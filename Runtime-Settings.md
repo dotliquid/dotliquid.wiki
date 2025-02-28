@@ -30,4 +30,4 @@ Enables usage of an additional filter category, see [[Additional Filters]] for m
 
 - Equivalent global setting: `Template.RegisterFilter`
 - Options: see [[Additional Filters#Filters]]
-- Example: `{%param using = 'ShopifyFilters'%}`
+- Example: `{% param using='ShopifyFilters' %}`
