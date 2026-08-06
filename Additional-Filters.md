@@ -23,3 +23,4 @@ You may also [create your own filters](https://github.com/dotliquid/dotliquid/wi
 | [sha256](https://shopify.dev/api/liquid/filters/string-filters#sha256) | ShopifyFilters |
 | titleize | ExtendedFilters | Capitalize all the words in the input sentence. |
 | upcase_first | ExtendedFilters | Converts just the first (non-whitespace) character to uppercase. (This differs from capitalize as subsequent characters are not altered to lowercase.) |
+| regex_replace | ExtendedFilters | Replaces all strings that match a specified regular expression with a specified replacement string. (This is the native DotLiquid behavior for replace prior to [Strict Liquid Syntax 2.1](https://github.com/dotliquid/dotliquid/wiki/DotLiquid-Syntax-Compatibility#strict-liquid-syntax-21)) |
